@@ -1,0 +1,139 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Profinder</title>
+<style>
+* { box-sizing: border-box; }
+body {
+  margin: 0;
+  font-family: Arial, sans-serif;
+  background: #f6f3ff;
+  color: #292344;
+}
+header {
+  background: linear-gradient(120deg,#8065e8,#b28cf5);
+  color: white;
+  padding: 35px 20px;
+  text-align: center;
+  border-radius: 0 0 28px 28px;
+}
+header h1 { font-size: 32px; margin: 0 0 10px; }
+main { max-width: 750px; margin: auto; padding: 20px; }
+h2 { margin-top: 25px; }
+.grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit,minmax(140px,1fr));
+  gap: 13px;
+}
+.card {
+  background: white;
+  padding: 20px;
+  border-radius: 18px;
+  border: 2px solid transparent;
+  cursor: pointer;
+  text-align: center;
+}
+.card:hover { border-color: #9478ed; }
+.emoji { font-size: 35px; }
+.card h3 { margin-bottom: 5px; }
+#task {
+  display: none;
+  background: white;
+  padding: 22px;
+  margin-top: 22px;
+  border-radius: 20px;
+}
+textarea {
+  width: 100%;
+  min-height: 110px;
+  padding: 12px;
+  border: 1px solid #ccc;
+  border-radius: 12px;
+  font: inherit;
+}
+button {
+  background: #8065e8;
+  color: white;
+  border: none;
+  border-radius: 12px;
+  padding: 13px 20px;
+  margin-top: 12px;
+  cursor: pointer;
+  font-size: 15px;
+}
+#result { color: #5b47a8; font-weight: bold; }
+</style>
+</head>
+<body>
+
+<header>
+  <h1>✨ Profinder</h1>
+  <p>Try 100 Careers. Discover Yourself.</p>
+  <p>Explore your future, one challenge at a time!</p>
+</header>
+
+<main>
+  <h2>Choose your career 🌟</h2>
+  <p>Pick a profession and try a real-life challenge.</p>
+
+  <div class="grid" id="careers"></div>
+
+  <section id="task">
+    <h2 id="careerName"></h2>
+    <p id="careerDescription"></p>
+    <h3>Your challenge:</h3>
+    <p id="careerTask"></p>
+    <textarea id="answer" placeholder="Write your idea here..."></textarea>
+    <br>
+    <button onclick="finishTask()">Complete challenge</button>
+    <p id="result"></p>
+  </section>
+</main>
+
+<script>
+const professions = [
+  ["🎨","Designer","Creates visual ideas and designs.","Create a logo for a new coffee shop."],
+  ["🏛️","Architect","Designs buildings and spaces.","Imagine your dream house. Describe three features."],
+  ["📰","Journalist","Finds information and tells stories.","Write a short news headline about a school event."],
+  ["💻","Programmer","Creates websites and digital tools.","Think of an app that could help students."],
+  ["🚀","Entrepreneur","Builds businesses and new products.","Invent a product that solves an everyday problem."],
+  ["✈️","Translator","Helps people communicate in different languages.","Translate a short greeting into three languages."]
+];
+
+const container = document.getElementById("careers");
+
+professions.forEach((p,i) => {
+  const card = document.createElement("div");
+  card.className = "card";
+  card.innerHTML = `<div class="emoji">${p[0]}</div><h3>${p[1]}</h3><small>Explore career →</small>`;
+  card.onclick = () => selectCareer(i);
+  container.appendChild(card);
+});
+
+function selectCareer(i) {
+  const p = professions[i];
+  document.getElementById("task").style.display = "block";
+  document.getElementById("careerName").textContent = p[0] + " " + p[1];
+  document.getElementById("careerDescription").textContent = p[2];
+  document.getElementById("careerTask").textContent = p[3];
+  document.getElementById("answer").value = "";
+  document.getElementById("result").textContent = "";
+  document.getElementById("task").scrollIntoView({behavior:"smooth"});
+}
+
+function finishTask() {
+  const answer = document.getElementById("answer").value.trim();
+  if (!answer) {
+    document.getElementById("result").textContent = "Please write your answer first!";
+    return;
+  }
+  document.getElementById("result").textContent =
+    "🎉 Great job! Challenge completed. Keep exploring new careers!";
+}
+</script>
+
+</body>
+</html>
